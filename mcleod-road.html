@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The McLeod Road Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1614;
+    --parchment: #f5f0e8;
+    --warm-mid: #e8dfc8;
+    --amber: #c8872a;
+    --amber-dark: #9c6318;
+    --rust: #8b3a2a;
+    --steel: #3d4a5c;
+    --steel-light: #5a6b82;
+    --muted: #7a7060;
+    --rule: rgba(26,22,20,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.75;
+    font-size: 17px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--steel);
+    color: #f0ebe0;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 40%, rgba(200,135,42,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 85% 20%, rgba(139,58,42,0.12) 0%, transparent 55%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 59px,
+        rgba(255,255,255,0.025) 59px,
+        rgba(255,255,255,0.025) 60px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 59px,
+        rgba(255,255,255,0.025) 59px,
+        rgba(255,255,255,0.025) 60px
+      );
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem 4rem;
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(240,235,224,0.75);
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.55s forwards;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-rule {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--amber) 0%, rgba(200,135,42,0.3) 40%, transparent 100%);
+    margin-bottom: 0;
+    opacity: 0;
+    animation: fadeIn 1s 0.8s forwards;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 3.5rem 0 0;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section + .section {
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber-dark);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    max-width: 60px;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+
+  .section p {
+    margin-bottom: 1rem;
+    color: #2e2820;
+  }
+
+  .section p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 3px solid var(--amber);
+    padding: 0.75rem 0 0.75rem 1.5rem;
+    margin: 2rem 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--steel);
+    line-height: 1.55;
+  }
+
+  /* ── CARDS / BULLETS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 1.75rem 0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .card {
+    background: var(--parchment);
+    padding: 1.5rem 1.4rem;
+  }
+
+  .card-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .card p {
+    font-size: 0.92rem;
+    margin-bottom: 0 !important;
+    line-height: 1.65;
+  }
+
+  /* ── CLAIM BOX ── */
+  .claim-box {
+    background: var(--steel);
+    color: #f0ebe0;
+    border-radius: 4px;
+    padding: 2.2rem 2rem;
+    margin: 2rem 0;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .claim-amount {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--amber);
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  .claim-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    color: rgba(240,235,224,0.65);
+    margin-top: 0.35rem;
+  }
+
+  .claim-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(240,235,224,0.2);
+    flex-shrink: 0;
+  }
+
+  .claim-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: rgba(240,235,224,0.85);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    margin: 1.75rem 0;
+    padding-left: 1.75rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--amber), var(--rust));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.4rem;
+    padding-left: 1rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--parchment);
+    outline: 1px solid var(--amber);
+  }
+
+  .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-item p {
+    font-size: 0.93rem;
+    margin-bottom: 0 !important;
+  }
+
+  /* ── ALERT BOX ── */
+  .alert-box {
+    background: rgba(139,58,42,0.07);
+    border: 1px solid rgba(139,58,42,0.25);
+    border-left: 3px solid var(--rust);
+    border-radius: 0 4px 4px 0;
+    padding: 1.4rem 1.5rem;
+    margin: 1.75rem 0;
+  }
+
+  .alert-box .alert-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.6rem;
+  }
+
+  .alert-box p {
+    font-size: 0.93rem;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .alert-box p:last-child { margin-bottom: 0 !important; }
+
+  /* ── MERIT ITEMS ── */
+  .merit-list {
+    list-style: none;
+    margin: 1.5rem 0;
+  }
+
+  .merit-list li {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.95rem;
+    align-items: flex-start;
+  }
+
+  .merit-list li::before {
+    content: '→';
+    color: var(--amber);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 5rem;
+    padding: 2.5rem 0 3.5rem;
+    border-top: 1px solid var(--rule);
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--steel);
+  }
+
+  .footer-note {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .page { padding: 0 1.25rem; }
+    .hero-content { padding: 3.5rem 1.25rem 3rem; }
+    .claim-box { flex-direction: column; gap: 1rem; align-items: flex-start; }
+    .claim-divider { display: none; }
+    .section { padding: 2.5rem 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">6289 McLeod Road · Niagara Falls · 2018–2019</p>
+    <h1>The McLeod Road<br><em>Project</em></h1>
+    <p class="hero-subtitle">A story of hard work, resilience, and the fight for what is rightfully owed — tracing the journey of Chris Lougheed and T&amp;C Contracting Group.</p>
+  </div>
+  <div class="hero-rule"></div>
+</header>
+
+<main class="page">
+
+  <!-- THE VISION -->
+  <section class="section">
+    <div class="section-label">Chapter One</div>
+    <h2>The Vision</h2>
+    <p>In late 2018, Chris Lougheed secured a major contract for a four-story condominium project at 6289 McLeod Road in Niagara Falls. This was more than a job — it was an investment in a future within the industry.</p>
+    <p>Committed to making the project viable for investors, Chris deliberately cut his own profit margins, while simultaneously taking on both site supervision and the specialized framing and drywall work himself. From the outset, his involvement went far beyond what a contractor typically provides.</p>
+  </section>
+
+  <!-- ABOVE AND BEYOND -->
+  <section class="section">
+    <div class="section-label">Chapter Two</div>
+    <h2>Above &amp; Beyond</h2>
+    <p>Chris treated the site with a level of personal care rarely seen from a subcontractor. He absorbed costs, took on risks, and went out of his way to serve the project's broader success.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">Community Relations</div>
+        <p>Chris personally mowed the lawn for a neighboring church in exchange for parking and storage space, keeping the project's footprint manageable and relations amicable.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Site Innovation</div>
+        <p>At his own expense, he installed a remote camera and internet connection so that owners and designers could monitor construction progress in real time.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Morale &amp; Safety</div>
+        <p>He hosted barbecues for crews working late into the evening and personally donated specialized equipment to keep the project on schedule.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      "He treated it like it was his own building — because in every way that mattered, he did."
+    </div>
+  </section>
+
+  <!-- THE TURNING POINT -->
+  <section class="section">
+    <div class="section-label">Chapter Three</div>
+    <h2>The Turning Point: Vandalism</h2>
+    <p>The project was struck by crisis when vandals collapsed <strong>27 roof trusses</strong>. Engineers confirmed the incident was an illegal act — not the result of any workmanship error by T&amp;C. The damage was severe, and the delay threatened the entire project timeline.</p>
+    <p>Rather than step back, Chris stepped forward. He personally led the dangerous, labor-intensive repair work from the roof — hazardous work that demanded both skill and nerve.</p>
+
+    <div class="alert-box">
+      <div class="alert-title">Engineering Finding</div>
+      <p>Independent engineers confirmed the truss collapse resulted from deliberate illegal acts, not from any defect in T&amp;C's workmanship or installation. The delays that followed were a direct consequence of this external event.</p>
+    </div>
+  </section>
+
+  <!-- THE CONFLICT -->
+  <section class="section">
+    <div class="section-label">Chapter Four</div>
+    <h2>The Conflict</h2>
+    <p>While Chris was on the roof managing repairs, the dynamic on the ground shifted. Stonerise appointed a new site supervisor, Paul Brown, whose conduct Chris alleges was aimed at undermining T&amp;C's ability to perform.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-label">Restricted Access</div>
+        <p>Management banned weekend and early morning work — a directive issued during record-breaking summer heat waves. This made it effectively impossible for crews to catch up on lost time.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-label">August 17, 2019</div>
+        <p>Chris was terminated on a day when he was actively waiting for other trades to complete their portions before he could proceed — a scheduling dependency, not inaction.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-label">The Aftermath</div>
+        <p>Following termination, Chris reported that his tools and job boxes were stolen from the site — a final indignity after months of overreach and obstruction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE FIGHT -->
+  <section class="section">
+    <div class="section-label">Chapter Five</div>
+    <h2>The Fight for Fairness</h2>
+    <p>Chris is pursuing a legal claim to recover what he believes is rightfully owed to T&amp;C Contracting Group — compensation for work completed, materials supplied, and value delivered under extraordinarily difficult circumstances.</p>
+
+    <div class="claim-box">
+      <div>
+        <div class="claim-amount">$757,724.23</div>
+        <div class="claim-label">Total Claim Value</div>
+      </div>
+      <div class="claim-divider"></div>
+      <div class="claim-text">
+        The claim covers outstanding progress invoices for completed work and over <strong>$31,000 in materials</strong> left on-site at the time of termination — assets that benefited the project and were never compensated.
+      </div>
+    </div>
+
+    <ul class="merit-list">
+      <li>Documentation proves that all significant delays were caused by the external vandalism event and third-party design errors — not by T&amp;C.</li>
+      <li>The claim reflects genuine, measurable value delivered to the project, not speculative losses.</li>
+      <li>Materials left on-site at termination remain uncompensated, representing a direct, quantifiable shortfall.</li>
+    </ul>
+  </section>
+
+  <!-- THE HURDLE -->
+  <section class="section">
+    <div class="section-label">Chapter Six</div>
+    <h2>The Current Hurdle: The Trevor Ballard Release</h2>
+    <p>Stonerise is attempting to have the case dismissed based on a <strong>$24,860 settlement</strong> signed by Trevor Ballard, a former colleague. Chris is contesting this maneuver directly and on clear grounds.</p>
+
+    <div class="alert-box">
+      <div class="alert-title">Key Legal Arguments</div>
+      <p><strong>No authority to settle:</strong> Trevor Ballard was not the majority owner of T&amp;C Contracting Group and held no authority to settle claims on behalf of the corporation.</p>
+      <p><strong>Wrong entity:</strong> The original contract was specifically with Chris's entity — a legal person in which Trevor Ballard had no standing or role.</p>
+    </div>
+
+    <p>The attempt to bind a $757,724.23 claim through a $24,860 settlement signed by someone without legal authority to do so is, at its core, a procedural overreach that Chris is determined to challenge.</p>
+
+    <div class="pull-quote">
+      A settlement signed by someone with no authority to settle is no settlement at all.
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<div class="page">
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">T&amp;C Contracting Group · McLeod Road</div>
+      <div class="footer-note">6289 McLeod Rd, Niagara Falls &nbsp;·&nbsp; 2018–2019</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Intersection Observer for scroll reveals
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = '0.05s';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
